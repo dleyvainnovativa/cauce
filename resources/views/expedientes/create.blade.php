@@ -13,10 +13,6 @@
         <div class="action"><a class="btn-cauce" href="{{ route('expedientes.index') }}">← Volver</a></div>
     </div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger" role="alert" style="margin-bottom:16px">{{ $errors->first() }}</div>
-    @endif
-
     <section class="panel" style="max-width:720px">
         <form method="post" action="{{ route('expedientes.store') }}" style="padding:20px;display:grid;gap:14px">
             @csrf

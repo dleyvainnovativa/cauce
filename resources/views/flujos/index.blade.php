@@ -12,10 +12,6 @@
         </div>
     </div>
 
-    @if (session('status'))
-        <div class="alert alert-success" role="status" style="margin-bottom:16px">{{ session('status') }}</div>
-    @endif
-
     <div class="columns" style="grid-template-columns:minmax(0,2fr) minmax(280px,1fr)">
         <section class="panel">
             <div class="panel-heading"><div><h2>Plantillas</h2><p>{{ $templates->count() }} en total</p></div></div>

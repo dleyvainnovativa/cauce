@@ -16,13 +16,6 @@
         <div class="action"><a class="btn-cauce" href="{{ route('expedientes.index') }}">← Volver</a></div>
     </div>
 
-    @if (session('status'))
-        <div class="alert alert-success" role="status" style="margin-bottom:16px">{{ session('status') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="alert alert-danger" role="alert" style="margin-bottom:16px">{{ $errors->first() }}</div>
-    @endif
-
     <div class="columns" style="grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)">
         {{-- Step timeline --}}
         <section class="panel">

@@ -15,10 +15,6 @@
         </div>
     </div>
 
-    @if (session('status'))
-        <div class="alert alert-success" role="status" style="margin-bottom:16px">{{ session('status') }}</div>
-    @endif
-
     <section class="panel">
         <div class="table-wrap">
             <table class="cauce">

@@ -14,6 +14,7 @@ use App\Services\WorkflowTemplateService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Workflow template builder (spec §5.3). The editable surface always
@@ -79,7 +80,7 @@ class WorkflowTemplateController extends Controller
             'checklist' => ['nullable', 'string'], // one item per line
         ]);
 
-        abort_unless($version->isDraft(), 403, 'Solo se pueden editar versiones en borrador.');
+        if (! $version->isDraft()) { throw ValidationException::withMessages(['workflow' => 'Solo se pueden editar versiones en borrador.']); }
 
         $step = $version->steps()->create([
             'name' => $data['name'],
@@ -116,7 +117,7 @@ class WorkflowTemplateController extends Controller
             'checklist' => ['nullable', 'string'],
         ]);
 
-        abort_unless($step->version->isDraft(), 403, 'Solo se pueden editar versiones en borrador.');
+        if (! $step->version->isDraft()) { throw ValidationException::withMessages(['workflow' => 'Solo se pueden editar versiones en borrador.']); }
 
         $step->update([
             'name' => $data['name'],
@@ -141,7 +142,7 @@ class WorkflowTemplateController extends Controller
 
     public function destroyStep(WorkflowTemplateStep $step): RedirectResponse
     {
-        abort_unless($step->version->isDraft(), 403);
+        if (! $step->version->isDraft()) { throw ValidationException::withMessages(['workflow' => 'Solo se pueden editar versiones en borrador.']); }
         $step->delete();
 
         return back()->with('status', 'Paso eliminado.');
@@ -154,7 +155,7 @@ class WorkflowTemplateController extends Controller
             'order' => ['required', 'array'],
             'order.*' => ['integer'],
         ]);
-        abort_unless($version->isDraft(), 403);
+        if (! $version->isDraft()) { throw ValidationException::withMessages(['workflow' => 'Solo se pueden editar versiones en borrador.']); }
 
         foreach (array_values($data['order']) as $position => $stepId) {
             $version->steps()->whereKey($stepId)->update(['position' => $position + 1]);
@@ -165,7 +166,7 @@ class WorkflowTemplateController extends Controller
 
     public function publish(WorkflowTemplateVersion $version): RedirectResponse
     {
-        abort_if($version->steps()->count() === 0, 422, 'Agrega al menos un paso antes de publicar.');
+        if ($version->steps()->count() === 0) { throw ValidationException::withMessages(['workflow' => 'Agrega al menos un paso antes de publicar.']); }
         $this->service->publish($version);
 
         return redirect()->route('flujos.index')

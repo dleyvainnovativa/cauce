@@ -168,7 +168,9 @@ class WorkflowEngineService
     {
         $this->transition($target, function (Document $document, DocumentWorkflowStep $target) use ($actor, $justification) {
             $current = $document->currentStep;
-            abort_if($current === null || $target->position >= $current->position, 422, 'Solo se puede regresar a un paso anterior.');
+            if ($current === null || $target->position >= $current->position) {
+                $this->fail('Solo se puede regresar a un paso anterior.');
+            }
 
             // Park the current step and re-open the target.
             $current->update(['status' => StepInstanceStatus::Pending, 'started_at' => null, 'due_at' => null, 'is_paused' => false]);
@@ -201,7 +203,9 @@ class WorkflowEngineService
     public function pause(DocumentWorkflowStep $step, User $actor, ?string $reason = null): void
     {
         $this->transition($step, function (Document $document, DocumentWorkflowStep $step) use ($actor, $reason) {
-            abort_if($step->is_paused, 422, 'El paso ya está en pausa.');
+            if ($step->is_paused) {
+                $this->fail('El paso ya está en pausa.');
+            }
             $step->pauses()->create(['paused_at' => now(), 'reason' => $reason, 'paused_by' => $actor->id]);
             $step->update(['is_paused' => true]);
 
@@ -215,7 +219,9 @@ class WorkflowEngineService
     public function resume(DocumentWorkflowStep $step, User $actor): void
     {
         $this->transition($step, function (Document $document, DocumentWorkflowStep $step) use ($actor) {
-            abort_unless($step->is_paused, 422, 'El paso no está en pausa.');
+            if (! $step->is_paused) {
+                $this->fail('El paso no está en pausa.');
+            }
             $step->pauses()->whereNull('resumed_at')->update(['resumed_at' => now()]);
             $step->update(['is_paused' => false]);
 
@@ -332,19 +338,35 @@ class WorkflowEngineService
     private function assertCompletable(DocumentWorkflowStep $step): void
     {
         $pendingRequired = $step->checklists()->where('required', true)->where('completed', false)->count();
-        abort_if($pendingRequired > 0, 422, 'Faltan elementos obligatorios del checklist.');
+        if ($pendingRequired > 0) {
+            $this->fail('Faltan elementos obligatorios del checklist.');
+        }
 
         if ($step->requires_attachment) {
             $hasAttachment = $step->document->attachments()
                 ->where(fn ($q) => $q->whereNull('document_workflow_step_id')->orWhere('document_workflow_step_id', $step->id))
                 ->exists();
-            abort_unless($hasAttachment, 422, 'Este paso requiere al menos un anexo.');
+            if (! $hasAttachment) {
+                $this->fail('Este paso requiere al menos un anexo.');
+            }
         }
     }
 
     private function assertStatus(DocumentWorkflowStep $step, StepInstanceStatus $expected): void
     {
-        abort_unless($step->status === $expected, 422, "El paso no está en estado «{$expected->label()}».");
+        if ($step->status !== $expected) {
+            $this->fail("El paso no está en estado «{$expected->label()}».");
+        }
+    }
+
+    /**
+     * Raise a business-rule failure as a ValidationException, so the
+     * framework redirects back with the message (shown as a toast) instead
+     * of rendering a 422 error page.
+     */
+    private function fail(string $message): never
+    {
+        throw ValidationException::withMessages(['workflow' => $message]);
     }
 
     /** Project the final completion time by chaining each step's budget. */
