@@ -1,0 +1,62 @@
+// =============================================================
+// Notaría 36 · Base elements & typography
+// =============================================================
+
+:root {
+  --cauce-ink: #{$cauce-ink};
+  --cauce-muted: #{$cauce-muted};
+  --cauce-line: #{$cauce-line};
+  --cauce-paper: #{$cauce-paper};
+  --cauce-nav: #{$cauce-nav};
+  --brand: #{$brand};
+  --brand-dark: #{$brand-dark};
+  --status-green: #{$status-green};
+  --status-amber: #{$status-amber};
+  --status-red: #{$status-red};
+  --status-gray: #{$status-gray};
+  --status-blue: #{$status-blue};
+  --radius: #{$radius};
+}
+
+* { box-sizing: border-box; }
+[x-cloak] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--cauce-paper);
+  color: var(--cauce-ink);
+  font-family: $font-sans;
+  font-size: $fs-base;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif { font-family: $font-serif; margin: 0; font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.12; letter-spacing: -0.02em; color: $cauce-ink; }
+p  { margin: 0; }
+
+button, select { font: inherit; }
+
+:focus-visible { outline: 3px solid rgba($brand, .45); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+// --- Brand lockup -------------------------------------------------
+.cauce-mark {
+  display: grid;
+  place-items: center;
+  background: $brand;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cauce-wordmark {
+  font-family: $font-sans;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  line-height: 1;
+}

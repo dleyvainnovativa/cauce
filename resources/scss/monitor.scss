@@ -1,0 +1,118 @@
+// =============================================================
+// Notaría 36 · Television monitor dashboard (/monitor)
+// Standalone stylesheet — fully fluid (vw units) for Full HD and 4K.
+// Theme-aware: every text/surface color uses a CSS var that both the
+// light (default) and dark themes define, so dark mode reads correctly.
+// =============================================================
+
+@import "tokens";
+
+.monitor {
+  // ---- Light theme (default) ----
+  --bg: #f3f5f0;
+  --panel: #fff;
+  --line: #dce4db;
+  --text: #24352e;
+  --muted: #627568;
+  --green: #207653;
+  --red: #ad332e;
+  --amber: #94600c;
+  --card-count-bg: #ffffffbf;
+  --live-text: #246747;
+  --live-bg: #e6f1e7;
+  --live-border: #c6deca;
+
+  &[data-theme="dark"] {
+    --bg: #15100f;
+    --panel: #221a19;
+    --line: #3a2d2c;
+    --text: #f6f1ef;
+    --muted: #b6a7a4;
+    --green: #74d6a2;
+    --red: #ff8b82;
+    --amber: #ffcf6b;
+    --card-count-bg: rgba(255,255,255,.06);
+    --live-text: #8fe0b4;
+    --live-bg: rgba(130,208,160,.12);
+    --live-border: #3e5c49;
+
+    // Group cards need dark surfaces (defaults below are light).
+    .group.red    { --border: #5c3a3c; --group: #241b1b; --item: #302121; }
+    .group.yellow { --border: #5c4d33; --group: #231d17; --item: #2f271b; }
+  }
+
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: $font-sans; min-height: 100vh; line-height: 1.25;
+  font-size: clamp(12px, 1vw, 18px);
+
+  .screen { min-height: 100vh; display: flex; flex-direction: column; padding: 2.2vw 2.7vw 1.5vw; gap: 1.5vw; max-width: 2600px; margin: auto; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .heading { display: flex; align-items: center; gap: 1.4vw; }
+  .mark { border: none; color: #fff; background: $brand; border-radius: .7vw; width: 3.25vw; height: 3.25vw; display: grid; place-items: center; font: 700 1.5vw #{$font-sans}; }
+  .brand { font: 700 1.6vw #{$font-serif}; color: var(--text); line-height: 1.1; letter-spacing: -.3px; small { display: block; font: normal .68vw #{$font-sans}; color: var(--muted); letter-spacing: .5px; margin-top: .35vw; } }
+  .separator { width: 1px; height: 3.2vw; background: var(--line); margin: 0 .3vw; }
+  h1 { font: 700 2.2vw/1.1 #{$font-serif}; letter-spacing: -.02em; color: var(--text); }
+
+  .date { display: flex; align-items: center; gap: 1.2vw; text-align: right; p { color: var(--muted); font-size: .85vw; text-transform: uppercase; letter-spacing: .08em; margin-top: .35vw; } }
+  .clock { font-size: 2.4vw; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.035em; color: var(--text); }
+  .live { font-size: .85vw; color: var(--live-text); background: var(--live-bg); border: 1px solid var(--live-border); border-radius: 40px; padding: .55vw .9vw; display: flex; align-items: center; gap: .5vw;
+    &::before { content: ""; height: .53vw; width: .53vw; border-radius: 50%; background: var(--green); } }
+
+  .monitor-controls { display: flex; gap: .5vw;
+    button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: .5vw;
+      width: 2.2vw; height: 2.2vw; min-width: 32px; min-height: 32px; font-size: 1.1vw; cursor: pointer; line-height: 1;
+      &:hover { color: var(--text); } } }
+
+  .item.empty { opacity: .65; align-items: center; justify-content: center; text-align: center;
+    h3 { color: var(--muted); margin: 0; }
+    .department { color: var(--muted); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; }
+  .stat { border: 1px solid var(--line); border-top: 4px solid var(--accent); background: var(--panel); border-radius: .7vw; padding: 1.1vw 1.35vw; display: flex; align-items: center; gap: 1.2vw; min-height: 6.6vw;
+    .number { font-size: 3.8vw; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1; letter-spacing: -.07em; }
+    .stat-label { font-size: 1.2vw; font-weight: 700; color: var(--text); } small { display: block; font-size: .83vw; color: var(--muted); margin-top: .36vw; } }
+
+  .board { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.45vw; min-height: 0; }
+  .group { border: 1px solid var(--border); border-radius: 1vw; background: var(--group); padding: 1.3vw; min-width: 0; display: flex; flex-direction: column; gap: .9vw;
+    &.red { --accent: var(--red); --border: #eac4be; --group: #fff6f3; --item: #fff; }
+    &.yellow { --accent: var(--amber); --border: #ead5a5; --group: #fffbef; --item: #fff; } }
+  .group-header { display: flex; justify-content: space-between; align-items: center; gap: 1vw; padding-bottom: .7vw; border-bottom: 1px solid var(--border);
+    p { color: var(--muted); font-size: .9vw; margin-top: .25vw; } }
+  .group-title { display: flex; align-items: center; gap: .7vw; }
+  .signal { width: .85vw; height: .85vw; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .3vw color-mix(in srgb, var(--accent), transparent 82%); }
+  .group h2 { color: var(--accent); font-size: 1.6vw; letter-spacing: -.02em; }
+  .group-count { border: 1px solid var(--border); background: var(--card-count-bg); color: var(--accent); font-size: 1.15vw; font-weight: 700; padding: .45vw .8vw; border-radius: .5vw; white-space: nowrap; }
+
+  .item { background: var(--item); border: 1px solid var(--border); border-left: .32vw solid var(--accent); border-radius: .55vw; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1vw; padding: 1.05vw 1.2vw; flex: 1; min-height: 6vw;
+    .folio { font-size: .84vw; font-weight: 700; color: var(--accent); letter-spacing: .05em; white-space: nowrap; }
+    h3 { font: 700 1.35vw/1.2 #{$font-sans}; color: var(--text); margin: .45vw 0 .36vw; letter-spacing: -.025em; }
+    .department { font-size: .98vw; color: var(--muted); } }
+  .deadline { text-align: right; white-space: nowrap; strong { display: block; font-size: 2.15vw; color: var(--accent); letter-spacing: -.06em; font-weight: 700; font-variant-numeric: tabular-nums; } small { display: block; font-size: .8vw; color: var(--muted); margin-top: .3vw; font-weight: 500; } }
+  .group-note { font-size: .85vw; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 1vw; b { color: var(--accent); } }
+
+  footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .82vw; gap: 1vw; padding-top: .25vw; }
+  .foot-left, .foot-right { display: flex; align-items: center; gap: .65vw; }
+  .foot-right span.dot { width: .46vw; height: .46vw; background: var(--green); border-radius: 50%; }
+  .foot-mark { font-family: $font-serif; font-weight: 700; font-size: 1.1vw; color: $brand; }
+
+  .stale-banner { display: none; background: var(--amber); color: #15100f; text-align: center; padding: .6vw; font-size: 1vw; font-weight: 700; border-radius: .5vw; }
+  &.is-stale .stale-banner { display: block; }
+  &.is-stale .live { opacity: .4; }
+}
+
+// Phone preview
+@media (max-width: 750px) {
+  .monitor {
+    font-size: 14px;
+    .screen { padding: 15px; gap: 12px; }
+    .mark { width: 36px; height: 36px; font-size: 16px; border-radius: 8px; }
+    .brand { font-size: 18px; small { display: none; } }
+    .clock { font-size: 22px; } .live { display: none; }
+    h1 { font-size: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; } .stat { padding: 12px; gap: 10px; min-height: 65px; .number { font-size: 34px; } .stat-label { font-size: 13px; } }
+    .board { grid-template-columns: 1fr; gap: 12px; }
+    .group h2 { font-size: 19px; } .item { border-left: 4px solid var(--accent); h3 { font-size: 16px; } }
+    .deadline strong { font-size: 23px; }
+  }
+}

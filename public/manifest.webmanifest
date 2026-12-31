@@ -1,0 +1,19 @@
+{
+    "name": "Notaría 36 · Gestión de expedientes",
+    "short_name": "Notaría 36",
+    "description": "Control de flujos de trabajo y vencimientos de la Notaría Pública 36.",
+    "lang": "es-MX",
+    "dir": "ltr",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f6f4f4",
+    "theme_color": "#a82448",
+    "categories": ["productivity", "business"],
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

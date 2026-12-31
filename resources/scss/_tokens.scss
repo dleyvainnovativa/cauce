@@ -1,0 +1,56 @@
+// =============================================================
+// Notaría 36 · Design tokens
+// Brand color taken from the Notaría Pública 36 logo (crimson).
+// Single source of truth for brand color, type and spacing.
+// =============================================================
+
+// --- Brand (from the logo) ---------------------------------------
+$brand:       #a82448; // logo crimson
+$brand-dark:  #8a1d3b; // hover / pressed
+$brand-soft:  #f7e7ec; // tint background
+
+// --- Neutrals (app chrome) ---------------------------------------
+$cauce-ink:    #211c1e; // primary text (warm near-black)
+$cauce-muted:  #6f6a6c; // secondary text
+$cauce-line:   #e8e3e5; // hairline borders
+$cauce-paper:  #f6f4f4; // app background
+$cauce-white:  #ffffff;
+$cauce-nav:    #211b1e; // sidebar background (charcoal)
+$cauce-nav-active: $brand;
+
+// --- Traffic-light semantic colors (spec §5.7) -------------------
+// Kept distinct from the brand crimson so status stays unambiguous.
+$status-green:  #207457; // En tiempo       (<75% elapsed)
+$status-amber:  #a66c14; // Próximo a vencer (75–100%)
+$status-red:    #b83938; // Vencido         (>100%)
+$status-gray:   #6b7a72; // En espera       (pending / paused / waiting)
+$status-blue:   #547eaa; // Completado
+
+$status-green-soft: #e2f1e6;
+$status-amber-soft: #fff1d2;
+$status-red-soft:   #fae9e6;
+$status-gray-soft:  #eceeec;
+$status-blue-soft:  #e7eef6;
+
+// --- Shape & rhythm ----------------------------------------------
+$radius:    12px;
+$radius-sm: 7px;
+$radius-lg: 16px;
+
+// --- Type (modern sans — Inter, bundled via @fontsource) ---------
+$font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-serif: $font-sans; // headings also use Inter (heavier weight)
+
+$fs-base: 14px;
+
+// --- Bootstrap overrides (consumed in app.scss before BS import) -
+$primary:   $brand;
+$danger:    $status-red;
+$warning:   $status-amber;
+$info:      $status-blue;
+$success:   $status-green;
+$body-color: $cauce-ink;
+$body-bg:    $cauce-paper;
+$border-radius: $radius;
+$font-family-sans-serif: $font-sans;
+$enable-negative-margins: true;

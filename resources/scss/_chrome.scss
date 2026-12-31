@@ -1,0 +1,85 @@
+// =============================================================
+// Notaría 36 · App shell — sidebar, topbar, responsive drawer
+// =============================================================
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+// --- Sidebar (charcoal + crimson active) --------------------------
+.sidebar {
+  background: var(--cauce-nav);
+  color: #e7e2e4;
+  padding: 26px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 6px 28px; }
+  .cauce-mark { width: 40px; height: 40px; font-size: 15px; }
+  .brand-name { font-size: 20px; }
+  .brand-caption { font-size: 10.5px; color: #a79ea1; margin-top: 4px; letter-spacing: .3px; }
+
+  .nav-section { font-size: 10px; font-weight: 700; color: #9a9094; letter-spacing: 1.4px; margin: 20px 12px 8px; }
+
+  .nav {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: $radius-sm; margin: 2px 0;
+    font-weight: 500; font-size: 14px; white-space: nowrap;
+    color: #d9d3d5; text-decoration: none;
+    &:hover { background: #342c2f; color: #fff; }
+    &.active { background: $brand; color: #fff; font-weight: 600; }
+    .ico { font-size: 15px; width: 20px; text-align: center; line-height: 1; color: #b8adb1; }
+    &.active .ico { color: #fff; }
+    .count { margin-left: auto; font-size: 11px; background: rgba(255,255,255,.14); padding: 2px 7px; border-radius: 10px; }
+  }
+
+  .account {
+    margin-top: auto; border-top: 1px solid #39302f; padding-top: 18px;
+    display: flex; gap: 10px; align-items: center;
+    .avatar { height: 37px; width: 37px; border-radius: 50%; display: grid; place-items: center; background: $brand; color: #fff; font-weight: 700; font-size: 13px; }
+    small { display: block; color: #a79ea1; font-size: 11px; margin-top: 2px; }
+  }
+}
+
+// --- Topbar -------------------------------------------------------
+.topbar {
+  height: 70px; border-bottom: 1px solid var(--cauce-line); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 34px;
+
+  .crumb { color: var(--cauce-muted); font-size: 13px; strong { color: var(--cauce-ink); margin-left: 9px; } }
+  .top-right { display: flex; gap: 22px; align-items: center; color: #5b5457; font-size: 13px; }
+  .bell { position: relative; color: #5b5457; font-size: 16px; }
+}
+
+.main { min-width: 0; }
+.content { padding: 28px 34px 30px; max-width: 1560px; margin: auto; }
+
+// --- Off-canvas drawer (tablet / phone) ---------------------------
+.mobile-brand, .menu-toggle, .drawer-close, .drawer-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: min(86vw, 310px); height: 100dvh; z-index: 50;
+    overflow-y: auto; transform: translateX(-105%); visibility: hidden;
+    transition: transform .27s cubic-bezier(.2,.8,.2,1), visibility .27s;
+    box-shadow: 12px 0 45px rgba(20,10,14,.3);
+    &[data-open="true"] { transform: translateX(0); visibility: visible; }
+  }
+  .drawer-close { display: grid; place-items: center; position: absolute; top: 24px; right: 17px;
+    border: 1px solid #5a4e51; border-radius: 9px; background: transparent; color: #f2eef0; width: 36px; height: 36px; font-size: 20px; line-height: 1; cursor: pointer; }
+  .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 40; border: 0;
+    background: rgba(25,15,19,.53); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+    &[data-open="true"] { opacity: 1; visibility: visible; } }
+  body.drawer-open { overflow: hidden; }
+
+  .topbar { height: 64px; position: sticky; top: 0; z-index: 10; padding: 0 18px; gap: 10px; .crumb { display: none; } }
+  .mobile-brand { display: flex; align-items: center; gap: 10px; }
+  .mobile-logo img { height: 30px; display: block; }
+  .menu-toggle { display: grid; place-items: center; width: 41px; height: 41px; border: 1px solid var(--cauce-line); border-radius: 9px; background: #faf8f9; color: $brand; cursor: pointer; font-size: 17px; }
+}

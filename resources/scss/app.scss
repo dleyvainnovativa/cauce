@@ -1,0 +1,32 @@
+// =============================================================
+// Cauce · Main stylesheet entry (app chrome: dashboard, modules)
+// Compiled by Vite. Order matters: tokens override Bootstrap vars,
+// Bootstrap loads, then our own layer sits on top.
+// =============================================================
+
+@import "tokens";                 // our palette + Bootstrap var overrides
+
+// Bootstrap 5 — only the layers we actually use, to keep the bundle lean
+// and to avoid the generic admin-template look (spec §8).
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/utilities"; // defines the $utilities map…
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/utilities/api"; // …then emits the utility classes (must come after the map)
+
+// Cauce layer
+@import "base";
+@import "chrome";
+@import "components";
